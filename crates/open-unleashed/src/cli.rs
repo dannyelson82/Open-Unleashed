@@ -205,8 +205,9 @@ mod tests {
 }
 
 /// PLATFORM GLUE (tvOS, TVOS.md): the app shell's own settings can be given as UserDefaults launch
-/// arguments (`-nfsh.server.address tower.local`, `-nfsh.autoDownload YES`, …); they are the shell's, not the
-/// engine's command line — drop each `-nfsh.*` key and its value. Elsewhere the arguments pass unchanged.
+/// arguments (`-nfsh.server.address tower.local`, `-nfsh.autoDownload YES`, …; GameHaven's shell uses `-gh.*`);
+/// they are the shell's, not the engine's command line — drop each `-nfsh.*` / `-gh.*` key and its value. Elsewhere
+/// the arguments pass unchanged.
 fn strip_shell_defaults(args: Vec<String>) -> Vec<String> {
     if !cfg!(target_os = "tvos") {
         return args;
@@ -214,7 +215,7 @@ fn strip_shell_defaults(args: Vec<String>) -> Vec<String> {
     let mut out = Vec::with_capacity(args.len());
     let mut it = args.into_iter();
     while let Some(a) = it.next() {
-        if a.starts_with("-nfsh.") {
+        if a.starts_with("-nfsh.") || a.starts_with("-gh.") {
             it.next();
             continue;
         }
